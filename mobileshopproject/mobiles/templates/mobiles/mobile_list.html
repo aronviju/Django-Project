@@ -1,0 +1,50 @@
+{% extends 'mobiles/base.html' %}
+
+{% block title %}View Mobiles | Mobile Shop Inventory System{% endblock %}
+
+{% block content %}
+<div class="list-header">
+    <h2>All Mobiles</h2>
+    <a href="{% url 'add_mobile' %}" class="btn btn-primary">+ Add Mobile</a>
+</div>
+
+{% if mobiles %}
+<div class="table-wrapper">
+    <table class="mobile-table">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Model Name</th>
+                <th>Brand</th>
+                <th>Colour</th>
+                <th>Price (&#8377;)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mobile in mobiles %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ mobile.model_name }}</td>
+                <td>{{ mobile.brand }}</td>
+                <td>{{ mobile.colour }}</td>
+                <td>{{ mobile.price }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_mobile' mobile.id %}" class="btn btn-small btn-edit">Edit</a>
+                    <form method="post" action="{% url 'delete_mobile' mobile.id %}" class="delete-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-small btn-delete">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No mobiles in the inventory yet.</p>
+    <a href="{% url 'add_mobile' %}" class="btn btn-primary">Add your first mobile</a>
+</div>
+{% endif %}
+{% endblock %}

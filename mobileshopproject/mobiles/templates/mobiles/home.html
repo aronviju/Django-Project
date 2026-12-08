@@ -1,0 +1,38 @@
+{% extends 'mobiles/base.html' %}
+
+{% block title %}Home | Mobile Shop Inventory System{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Mobile Shop Inventory System</h1>
+    <p class="welcome">
+        Welcome to the Mobile Shop Inventory System. This application helps the shop
+        keep track of every mobile phone in stock. You can add new mobiles, view the
+        complete inventory, edit mobile details and delete mobiles that are no longer
+        available.
+    </p>
+    <div class="hero-buttons">
+        <a href="{% url 'add_mobile' %}" class="btn btn-primary">Add Mobile</a>
+        <a href="{% url 'mobile_list' %}" class="btn btn-secondary">View Mobiles</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>Add</h3>
+        <p>Save a new mobile with its model name, brand, colour and price.</p>
+    </div>
+    <div class="feature-card">
+        <h3>View</h3>
+        <p>See all mobiles in the inventory in one clear table.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Edit</h3>
+        <p>Update the details of any mobile using a pre-filled form.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Delete</h3>
+        <p>Remove a mobile from the inventory when it is no longer sold.</p>
+    </div>
+</section>
+{% endblock %}
